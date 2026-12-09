@@ -1,3 +1,4 @@
+
 ######################################################
 ######################################################
 ###          _                        __ _         ###   
@@ -104,8 +105,9 @@ bindkey -s '^Xy' 'yt-dlp --no-playlist -t mp3 --add-metadata --embed-thumbnail -
 bindkey -s '^Xj' 'journalctl | grep -i -e '\''fail'\'' -e '\''error'\'' -e '\''reboot'\'' >> .txt\C-b\C-b\C-b\C-b'
 
 ###---------------Busqueda_difuza_fzf--------------###
+###---        ctr + r accede al historial       ---###
 source <(fzf --zsh)
-HISTFILE=~/.zsh_history
+HISTFILE=~/.zsh_historr
 HISTSIZE=10000
 SAVEHIST=10000
 setopt appendhistory
@@ -117,5 +119,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # /var/lib/iwd/ para ver passwrd red wiffi
 
-rm -rf ~/ly-session.log ~/Downloads ~/Descargas ~/.zcompdump-arch-5.9* ~/.zcompdump-arch-5.9.zwc
+# rm -rf ~/ly-session.log ~/Downloads ~/Descargas ~/.zcompdump-arch-5.9* ~/.zcompdump-arch-5.9.zwc
+rm -rf ~/ly-session.log ~/Downloads ~/Descargas 
 

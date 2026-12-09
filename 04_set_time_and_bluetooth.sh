@@ -30,9 +30,13 @@ echo    "Instalación de programas completada"
 #####################################################
 
 echo    "Config_Bluetooth:"
-pacman -S --noconfirm bluez-obex bluez bluez-utils blueman
+pacman -S --noconfirm bluez-obex bluez bluez-utils blueman bluetui  
 systemctl enable bluetooth.service
 systemctl start bluetooth.service
 systemctl status bluetooth.service
+
+###---  bluetui                         --- abrir gestor bluetooth
+###---  sudo rfkill unblock bluetooth   --- Activar bluetooth
+###---  sudo rfkill block bluetooth     --- Apagar bluetooth
 
 
