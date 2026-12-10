@@ -117,5 +117,6 @@ sudo ./install_post.sh
 | Keys | Action |
 |:-|:-|
 |<kbd>SUPER</kbd> + <kbd>z</kbd>| view info cpu, ram, battery
+|<kbd>SUPER</kbd> + <kbd>h</kbd>| init/kill kanata
 
 
