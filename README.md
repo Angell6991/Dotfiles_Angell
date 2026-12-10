@@ -113,4 +113,9 @@ sudo ./install_post.sh
 |<kbd>w</kbd> | changing wallpaper
 |<kbd>esc: escape</kbd> | exit mode submap
 
+## Info system
+| Keys | Action |
+|:-|:-|
+|<kbd>SUPER</kbd> + <kbd>z</kbd>| view info cpu, ram, battery
+
 
