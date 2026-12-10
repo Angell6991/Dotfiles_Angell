@@ -116,9 +116,92 @@ setopt appendhistory
 # informacion bateria istalar: sudo pacman -S tlp
 # informacion bateria: $ sudo tlp-stat -b
 export PATH="$HOME/.local/bin:$PATH"
+export EDITOR='nvim'
+export VISUAL='nvim'
 
 # /var/lib/iwd/ para ver passwrd red wiffi
 
 # rm -rf ~/ly-session.log ~/Downloads ~/Descargas ~/.zcompdump-arch-5.9* ~/.zcompdump-arch-5.9.zwc
 rm -rf ~/ly-session.log ~/Downloads ~/Descargas 
+
+
+
+
+###---------------Busqueda_difuza_fzf--------------###
+###------------------- ctr + f --------------------###
+fzf_insert_paths() {
+    local -a selected
+    local item insert=""
+
+    local output
+    output=$(
+        fd --hidden --follow -t f -t d -E .git --print0 . "${1:-.}" |
+        fzf \
+            --read0 \
+            --print0 \
+            --multi \
+            --layout=reverse \
+            --border=rounded \
+            --prompt='Buscar archivos > ' \
+            --marker='✓' \
+            --bind='tab:toggle+down' \
+            --bind='shift-tab:toggle+up' \
+            --preview-window='right,55%,border-left' \
+            --preview '
+                f={}
+                [[ -d "$f" ]] && exit 0
+
+                mime=$(file --mime-type -b -- "$f")
+
+                if [[ "$mime" == image/* ]]; then
+                    kitten icat --clear \
+                        --transfer-mode=stream \
+                        --unicode-placeholder \
+                        --stdin=no \
+                        --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" \
+                        "$f"
+
+                elif [[ "$mime" == application/pdf ]]; then
+                    tmp=$(mktemp -d)
+                    trap "rm -rf '\''$tmp'\''" EXIT
+                    pdftoppm -f 1 -l 1 -scale-to 1200 \
+                        -singlefile -png "$f" "$tmp/page" 2>/dev/null
+                    if [[ -f "$tmp/page.png" ]]; then
+                        kitten icat --clear \
+                            --transfer-mode=stream \
+                            --unicode-placeholder \
+                            --stdin=no \
+                            --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" \
+                            "$tmp/page.png"
+                    fi
+
+                elif [[ "$mime" == text/* ]]; then
+                    bat --color=always --style=numbers \
+                        --line-range :300 -- "$f"
+
+                else
+                    file -- "$f"
+                fi
+            ' \
+            --bind='ctrl-/:toggle-preview'
+    ) || return
+
+    [[ -z "$output" ]] && return
+
+    selected=("${(@0)output}")
+
+    for item in "${selected[@]}"; do
+        [[ -z "$item" ]] && continue
+        insert+=" ${(q)item}"
+    done
+
+    if [[ -n "$insert" ]]; then
+        LBUFFER+="$insert"
+        zle redisplay
+    fi
+}
+
+zle -N fzf_insert_paths
+bindkey '^f' fzf_insert_paths
+
 
