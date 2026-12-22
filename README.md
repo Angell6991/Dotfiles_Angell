@@ -62,12 +62,12 @@ sudo ./install_post.sh
 | Keys | Action |
 |:-|:-|
 |<kbd>SUPER</kbd> + <kbd>Return</kbd>| open kitty terminal
-|<kbd>SUPER</kbd> + <kbd>space</kbd>| open dmenu
+|<kbd>SUPER</kbd> + <kbd>space</kbd>| open dmenu - fuzzel
 |<kbd>SUPER</kbd> + <kbd>BackSpace</kbd>| killactive
 |<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>q</kbd>| close seccion, exit
 |<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>l</kbd>| open power menu
+|<kbd>SUPER</kbd> + <kbd>F1</kbd>| enable and disable lock
 |<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>F1</kbd>| suspend system
-|<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>F9</kbd>| enable and disable lock
 
 
 ## Switching between window types
@@ -86,14 +86,13 @@ sudo ./install_post.sh
 |<kbd>SUPER</kbd> + <kbd>F5</kbd> + <kbd>ctrl</kbd>| -10% screen brightness
 |<kbd>SUPER</kbd> + <kbd>F6</kbd>| +5% volume
 |<kbd>SUPER</kbd> + <kbd>F5</kbd>| -5% volume
-|<kbd>SUPER</kbd> + <kbd>F10</kbd>| muted and unmuted system
-|<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>F10</kbd>| paused and unpaused music system
+|<kbd>SUPER</kbd> + <kbd>F10</kbd>| paused and unpaused music system
+|<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>F10</kbd>| muted and unmuted system
 |<kbd>SUPER</kbd> + <kbd>f2</kbd>| screenshot
 |<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>f2</kbd>| capture a section of the screen
-|<kbd>SUPER</kbd> + <kbd>F3</kbd>| start recording the screen
-|<kbd>SUPER</kbd> + <kbd>F4</kbd>| stop screen recording
-|<kbd>SUPER</kbd> + <kbd>F8</kbd>| Search color Hexadecimal
-|<kbd>SUPER</kbd> + <kbd>F7</kbd>| zbarimg screen QR
+|<kbd>SUPER</kbd> + <kbd>F3</kbd>| start/stop recording the screen
+|<kbd>SUPER</kbd> + <kbd>F4</kbd>| Search color Hexadecimal
+|<kbd>SUPER</kbd> + <kbd>ctrl</kbd> + <kbd>F4</kbd>| zbarimg screen QR
 
 ## Window behavior in workspace
 | Keys | Action |
@@ -117,6 +116,6 @@ sudo ./install_post.sh
 | Keys | Action |
 |:-|:-|
 |<kbd>SUPER</kbd> + <kbd>z</kbd>| view info cpu, ram, battery
-|<kbd>SUPER</kbd> + <kbd>h</kbd>| init/kill kanata
+|<kbd>SUPER</kbd> + <kbd>f8</kbd>| init/kill kanata
 
 
